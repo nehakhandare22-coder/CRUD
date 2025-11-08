@@ -1,0 +1,35 @@
+<h1> show page is running</h1>
+<form action="" method="post">
+    {%csrf_token%}
+    name<input type="text"  name="name"></br>
+    branch<input type="text"  name="branch"></br>
+    year<input type="number" name="year"></br>
+    <button>add student</button>
+
+</form>
+<table align="center" border="1px">
+    {%for i in data%}
+    <tr>
+        <form action="updatestud" method="POST">
+        {%csrf_token%}
+        <td><input type="hidden" name="sid" value="{{i.id}}"</td>
+        <td><input type="text" name="name" value="{{i.name}}"</td>
+        <td><input type="text" name="branch" value="{{i.branch}}"</td>
+        <td><input type="number" name="year" value="{{i.year}}"</td>
+        <td><input type="submit" value="update"</td>
+        </form>
+        <td><a href="deletestudent?sid={{i.id}}">delete</a></td>
+        
+    </tr>
+        
+    {%endfor%}   
+</table>
+<form action="searchstd" method="post">
+    {%csrf_token%}
+    id<input type="number" name="sid"/></br>
+    <input type="submit" value="search"/>
+</form>
+{%for message in messages%}
+{{message}}
+{%endfor%}
+
